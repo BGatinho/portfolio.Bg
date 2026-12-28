@@ -177,12 +177,6 @@ h2 {
   overflow: visible;
 }
 
-.palavra text {
-  font-family: "League Gothic", Impact, "Arial Narrow", sans-serif;
-  font-size: 200px;
-  font-stretch: 75%;
-}
-
 .palco::before {
   content: "";
   position: absolute;
@@ -838,9 +832,12 @@ footer a {
     line-height: 1.16;
   }
 
+  /* Segura a assinatura dentro da tela enquanto a letra dela não chega. */
   h1 {
     font-size: 62px;
-    margin-top: 16px;
+    margin: 16px calc(-1*var(--gut)) 0;
+    padding-inline: var(--gut);
+    overflow-x: clip;
   }
 
   .dir {
