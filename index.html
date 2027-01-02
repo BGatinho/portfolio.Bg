@@ -20,7 +20,9 @@
   <!-- Letras -->
   <link rel="preload" href="fontes/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fontes/hanken.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/estilo.css?v=5">
+  <!-- A capa começa desligada. Com link direto para uma parte do site, ou celular deitado, já entra tudo ligado. -->
+  <script>document.documentElement.className = location.hash || innerHeight < 450 ? 'js' : 'js desligado';</script>
 </head>
 <body>
 
@@ -48,6 +50,7 @@
         <div class="acao">
           <a class="bt" href="#projetos">Ver projetos <svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.500 4H12v6.500"/></svg></a>
           <a class="bt vaz" href="https://wa.me/5598985134616">Abrir WhatsApp <svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.500 4H12v6.500"/></svg></a>
+          <button id="entrar" type="button">Entrar</button>
         </div>
       </div>
     </div>
@@ -56,7 +59,7 @@
   <main class="in">
 
     <ul class="cx num">
-      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3.500 3 3.500 15 0 18M12 3c-3.500 3-3.500 15 0 18"/></svg><b>3</b><span>mundiais de robótica</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3.500 3 3.500 15 0 18M12 3c-3.500 3-3.500 15 0 18"/></svg><b>2</b><span>mundiais de robótica</span></li>
       <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v4M8 20h8"/></svg><b>5</b><span>primeiros lugares em prêmios</span></li>
       <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v11H5zM12 8V4M9 12.500v.01M15 12.500v.01M9 16h6"/></svg><b>6</b><span>projetos</span></li>
       <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.500V16c3 3 9 3 12 0v-4.500M22 9v6"/></svg><b>15</b><span>cursos e eventos</span></li>
@@ -71,76 +74,103 @@
           <button id="proximo" type="button" aria-label="Próximo projeto"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9.500 3.500 14 8l-4.500 4.500"/></svg></button>
         </div>
       </div>
-      <ul id="trilho" tabindex="0" aria-label="Projetos, role para o lado">
-        <li class="cx">
-          <figure>
-            <img src="img/dustvac.webp" width="560" height="420" draggable="false" alt="Desenho técnico do DUSTVAC: moega quadrada sobre uma estrutura com rodízios">
-          </figure>
-          <div class="nome">
-            <h3>DUSTVAC</h3>
-            <p class="won">1º no Prêmio Porto do Itaqui 2026</p>
-            <p>Captura o particulado da descarga de granéis na moega do porto e devolve o material para a carga.</p>
-            <p class="tec">Sensores, IoT e peças em impressão 3D</p>
-          </div>
-        </li>
-        <li class="cx">
-          <figure>
-            <img src="img/wesafe.webp" width="560" height="420" draggable="false" alt="Capacete branco com abafador e um módulo preto de sensores na frente">
-          </figure>
-          <div class="nome">
-            <h3>WeSafe</h3>
-            <p class="won">1º no Prêmio Porto do Itaqui 2025</p>
-            <p>Capacete ligado a uma estação de sensores que previne os riscos de acidente em tempo real.</p>
-            <p class="tec">EPI, sensores e segurança do trabalho</p>
-          </div>
-        </li>
-        <li class="cx">
-          <figure>
-            <img src="img/amazoniasafe.webp" width="560" height="420" draggable="false" alt="Caixa azul de sensores diante de uma TV com o painel de monitoramento">
-          </figure>
-          <div class="nome">
-            <h3>AmazôniaSafe</h3>
-            <p class="won">1º no Simpósio Internacional de Bioquímica</p>
-            <p>Detecta focos de incêndio na floresta e envia alertas para bombeiros e órgãos ambientais.</p>
-            <p class="tec">IoT, com sensores de fumaça, temperatura e umidade</p>
-          </div>
-        </li>
-        <li class="cx">
-          <figure>
-            <img src="img/babacutech.webp" width="560" height="420" draggable="false" alt="Protótipo do forno solar do BabaçuTech: caixa preta com abas de alumínio, caixa de controle, celular com o aplicativo, mesocarpo e cocos babaçu">
-          </figure>
-          <div class="nome">
-            <h3>BabaçuTech</h3>
-            <p class="won">1º no Samsung Solve for Tomorrow</p>
-            <p>Soluções sustentáveis e tecnológicas para transformação social na Amazônia.</p>
-            <p class="tec">Inovação, meio ambiente e impacto social</p>
-          </div>
-        </li>
-        <li class="cx">
-          <figure>
-            <img src="img/bengala.webp" width="560" height="420" draggable="false" alt="Ilustração de uma bengala branca com módulo de sensores e um cone">
-          </figure>
-          <div class="nome">
-            <h3>Bengala 2.0</h3>
-            <p>Para pessoas com deficiência visual. Detecta obstáculos e avisa por som e vibração.</p>
-            <p class="tec">ESP32, GPS e IoT</p>
-          </div>
-        </li>
-        <li class="cx">
-          <figure>
-            <img src="img/irrigacao.webp" width="560" height="420" draggable="false" alt="Ilustração de um canteiro com painel solar, sensor no solo e composteira">
-          </figure>
-          <div class="nome">
-            <h3>Irrigação inteligente</h3>
-            <p>Rega automática de uma horta comunitária, com uma composteira monitorada que produz o adubo.</p>
-            <p class="tec">Energia solar, automação e eletrônicos reaproveitados</p>
-          </div>
-        </li>
-      </ul>
-      <div class="barra" aria-hidden="true"><i id="posicao"></i></div>
+      <!-- No celular aparece só este resumo; o botão abre os projetos. -->
+      <div class="cx" id="resumo">
+        <div aria-hidden="true">
+          <img src="img/dustvac.webp" width="56" height="56" alt="">
+          <img src="img/wesafe.webp" width="56" height="56" alt="">
+          <img src="img/amazoniasafe.webp" width="56" height="56" alt="">
+          <img src="img/babacutech.webp" width="56" height="56" alt="">
+          <img src="img/bengala.webp" width="56" height="56" alt="">
+          <img src="img/irrigacao.webp" width="56" height="56" alt="">
+        </div>
+        <p>DUSTVAC, WeSafe, AmazôniaSafe, BabaçuTech, Bengala 2.0 e Irrigação inteligente</p>
+      </div>
+      <div id="lista">
+        <ul id="trilho" tabindex="0" aria-label="Projetos, role para o lado">
+          <li class="cx">
+            <div class="nome">
+              <h3>DUSTVAC</h3>
+              <p class="won">1º no Prêmio Porto do Itaqui 2026</p>
+              <p>O DUSTVAC é uma solução tecnológica sustentável para captação e recuperação de partículas de poeira durante a movimentação de granéis sólidos nos portos, reduzindo a dispersão de resíduos no ambiente e contribuindo para operações portuárias mais limpas e seguras.</p>
+            </div>
+            <div class="lado">
+              <figure>
+                <img src="img/dustvac.webp" width="560" height="420" draggable="false" alt="Desenho técnico do DUSTVAC: moega quadrada sobre uma estrutura com rodízios">
+              </figure>
+              <p class="tec">Sensores, IoT e peças em impressão 3D</p>
+            </div>
+          </li>
+          <li class="cx">
+            <div class="nome">
+              <h3>WeSafe</h3>
+              <p class="won">1º no Prêmio Porto do Itaqui 2025</p>
+              <p>O WeSafe é um capacete inteligente que utiliza tecnologia IoT para monitorar condições de segurança dos trabalhadores portuários, contribuindo para a prevenção de acidentes e a proteção dos profissionais durante as operações.</p>
+            </div>
+            <div class="lado">
+              <figure>
+                <img src="img/wesafe.webp" width="560" height="420" draggable="false" alt="Capacete branco com abafador e um módulo preto de sensores na frente">
+              </figure>
+              <p class="tec">EPI, sensores e segurança do trabalho</p>
+            </div>
+          </li>
+          <li class="cx">
+            <div class="nome">
+              <h3>AmazôniaSafe</h3>
+              <p class="won">1º no Simpósio Internacional de Bioquímica</p>
+              <p>Uma solução baseada em IoT que utiliza sensores para monitorar o ambiente, identificar condições de risco de incêndio e emitir alertas, permitindo uma resposta mais rápida e contribuindo para a prevenção de queimadas e a proteção da Amazônia.</p>
+            </div>
+            <div class="lado">
+              <figure>
+                <img src="img/amazoniasafe.webp" width="560" height="420" draggable="false" alt="Caixa azul de sensores diante de uma TV com o painel de monitoramento">
+              </figure>
+              <p class="tec">IoT, com sensores de fumaça, temperatura e umidade</p>
+            </div>
+          </li>
+          <li class="cx">
+            <div class="nome">
+              <h3>BabaçuTech</h3>
+              <p class="won">1º no Samsung Solve for Tomorrow</p>
+              <p>Desenvolvimento de uma solução sustentável para o aproveitamento do mesocarpo do babaçu, utilizando uma estufa de secagem com energia solar, visando reduzir o tempo de processamento, agregar valor à matéria-prima e fortalecer a bioeconomia maranhense.</p>
+            </div>
+            <div class="lado">
+              <figure>
+                <img src="img/babacutech.webp" width="560" height="420" draggable="false" alt="Protótipo da estufa de secagem solar do BabaçuTech: caixa preta com abas de alumínio, caixa de controle, celular com o aplicativo, mesocarpo e cocos babaçu">
+              </figure>
+              <p class="tec">Inovação, meio ambiente e impacto social</p>
+            </div>
+          </li>
+          <li class="cx">
+            <div class="nome">
+              <h3>Bengala 2.0</h3>
+              <p>Desenvolvimento de uma bengala inteligente com detecção de obstáculos, alertas sonoros e vibração para auxiliar pessoas com deficiência visual, além de localização por GPS integrada a um aplicativo por meio de tecnologia IoT.</p>
+            </div>
+            <div class="lado">
+              <figure>
+                <img src="img/bengala.webp" width="560" height="420" draggable="false" alt="Ilustração de uma bengala branca com módulo de sensores e um cone">
+              </figure>
+              <p class="tec">ESP32, GPS e IoT</p>
+            </div>
+          </li>
+          <li class="cx">
+            <div class="nome">
+              <h3>Irrigação inteligente</h3>
+              <p>Desenvolvimento de um sistema de irrigação inteligente utilizando tecnologia IoT para monitorar a umidade do solo e controlar automaticamente a irrigação, otimizando o consumo de água e melhorando a eficiência no cultivo.</p>
+            </div>
+            <div class="lado">
+              <figure>
+                <img src="img/irrigacao.webp" width="560" height="420" draggable="false" alt="Ilustração de um canteiro com painel solar, sensor no solo e composteira">
+              </figure>
+              <p class="tec">Energia solar, automação e eletrônicos reaproveitados</p>
+            </div>
+          </li>
+        </ul>
+        <div class="barra" aria-hidden="true"><i id="posicao"></i></div>
+      </div>
+      <button class="bt" id="visitar" type="button" aria-expanded="false" aria-controls="lista">Visitar projetos</button>
     </section>
 
-    <!-- ===== Habilidades, mundiais e formação ===== -->
+    <!-- ===== Habilidades e formação ===== -->
     <section class="dois" id="habilidades">
       <div>
         <div class="tit"><h2>Habilidades</h2></div>
@@ -162,6 +192,10 @@
             <div><b>Lógica de programação</b><span>Back-end</span></div>
           </li>
           <li>
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 9.500h18M6 7.250v.01M9 7.250v.01"/></svg>
+            <div><b>Desenvolvimento de websites</b><span>Sites e páginas web</span></div>
+          </li>
+          <li>
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l7 2.500v5c0 4.500-3 7.500-7 9.500-4-2-7-5-7-9.500V6zM9 11.500l2.200 2.200 4-4"/></svg>
             <div><b>Segurança do Trabalho</b><span>Curso no SENAI</span></div>
           </li>
@@ -180,23 +214,6 @@
         </ul>
       </div>
       <div>
-        <div class="cx" id="mundiais">
-          <h2>Três mundiais</h2>
-          <ul class="par" id="mun">
-          <li>
-            <span class="n">1º</span>
-            <div><b>Alemanha, 2023</b><span>Campeão na FIRA RoboWorld Cup, categoria DRC</span></div>
-          </li>
-          <li>
-            <span class="n">3º</span>
-            <div><b>Brasil, 2024</b><span>FIRA RoboWorld Cup U19, Mission Impossible Software</span></div>
-          </li>
-          <li>
-            <span class="n">1º e 2º</span>
-            <div><b>Coreia do Sul, 2025</b><span>Campeonato Mundial de Robótica, certificado de honra</span></div>
-          </li>
-        </ul>
-        </div>
         <div class="cx">
           <h2>Formação</h2>
           <ul class="par est">
@@ -227,10 +244,18 @@
       </div>
     </section>
 
-    <!-- ===== Prêmios ===== -->
+    <!-- ===== Mundiais e prêmios ===== -->
     <section id="premios">
-      <div class="tit"><h2>Prêmios</h2></div>
+      <div class="tit"><h2>Mundiais e prêmios</h2></div>
       <ul class="par cx" id="pre">
+          <li>
+            <span class="n">1º e 2º</span>
+            <div><b>Mundial na Coreia do Sul, 2025</b><span>Campeonato Mundial de Robótica, certificado de honra</span></div>
+          </li>
+          <li>
+            <span class="n">3º</span>
+            <div><b>Mundial no Brasil, 2024</b><span>FIRA RoboWorld Cup U19, Mission Impossible Software</span></div>
+          </li>
           <li>
             <span class="n">1º</span>
             <div><b>Prêmio Porto do Itaqui 2026</b><span>DUSTVAC, categoria Robótica</span></div>
@@ -314,6 +339,6 @@
     <a href="#topo">Voltar ao início</a>
   </footer>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=5" onerror="document.documentElement.className=''"></script>
 </body>
 </html>
